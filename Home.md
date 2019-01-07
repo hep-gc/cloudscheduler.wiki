@@ -1,3 +1,3 @@
 Welcome to the cloudscheduler wiki!
 
-WishList_2019
+WishList2019
