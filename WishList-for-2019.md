@@ -34,8 +34,6 @@ core SW / csmain:
 - support other cloud providers via libcloud, other libraries (?) (Mike ?)
 
 - scheduler improvements (details, Mike ?)
-  * csv2 now seems to boot way more resources than needed (10 idle jobs, and all clouds
-    booting vms until their respective limit)
   * maybe 'prioritize' clouds ? right now, first vms appear on cc-east, then cc-west.
     would be nice to have them first locally.
 
