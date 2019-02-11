@@ -1,3 +1,26 @@
+release 2.2 (branch imminent):
+   * time series (100% done)
+   * cloud_alias (80% done)
+     - job scheduling missing (job classads)
+       Requirements: VMType =?= "bla"  (as implemented in csv1)
+       Requirements: TargetCloud =?= "cc-south, cc-north" and Alias =?= "cloudymccloudface"
+       Requirements: currently: group_name =?= "gimmeagoodname"
+       csv2 will modify default.yaml.j2 (under condor_config.local) at submit time to contain either Alias or TargetCloud (if defined)
+       user needs to specify either Alias or TargetClouds requirements string, group_name still required
+   * stability (80% done)
+   * better logging for retiring / terminating VMs (99.5% done)
+
+next features (2.X):
+   * other cloud types, via libcloud or other wrapper library (would be nice for target 2.3)
+   * performance and stability (CPU plus memory) (required for target 2.3)
+       - status poller bottle neck (put time stamp in DB)
+   * other common browsers (e.g. safari) support (would be nice target 2.3)
+   * windows support (target 20.3)
+
+other items:
+   * move csv2 onto condor.heprc.uvic.ca
+   * move csv2-dev2 onto csv2
+
 ```
 2019-02-10 03:18:37,180 - MainProcess  - ERROR - QueuePool limit of size 15 overflow 0 reached, connection timed out, timeout 30 (Background on this error at: http://sqlalche.me/e/3o7r)
 Traceback (most recent call last):
