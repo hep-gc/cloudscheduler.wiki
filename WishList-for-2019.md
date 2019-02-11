@@ -1,3 +1,30 @@
+```
+2019-02-10 03:18:37,180 - MainProcess  - ERROR - QueuePool limit of size 15 overflow 0 reached, connection timed out, timeout 30 (Background on this error at: http://sqlalche.me/e/3o7r)
+Traceback (most recent call last):
+  File "/opt/cloudscheduler/csmain", line 41, in main
+    config.db_open()
+  File "/opt/cloudscheduler/lib/db_config.py", line 134, in db_open
+    self.db_connection = self.db_engine.connect()
+  File "/usr/lib64/python3.6/site-packages/sqlalchemy/engine/base.py", line 2102, in connect
+    return self._connection_cls(self, **kwargs)
+  File "/usr/lib64/python3.6/site-packages/sqlalchemy/engine/base.py", line 90, in __init__
+    if connection is not None else engine.raw_connection()
+  File "/usr/lib64/python3.6/site-packages/sqlalchemy/engine/base.py", line 2188, in raw_connection
+    self.pool.unique_connection, _connection)
+  File "/usr/lib64/python3.6/site-packages/sqlalchemy/engine/base.py", line 2158, in _wrap_pool_connect
+    return fn()
+  File "/usr/lib64/python3.6/site-packages/sqlalchemy/pool.py", line 342, in unique_connection
+    return _ConnectionFairy._checkout(self)
+  File "/usr/lib64/python3.6/site-packages/sqlalchemy/pool.py", line 788, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+  File "/usr/lib64/python3.6/site-packages/sqlalchemy/pool.py", line 529, in checkout
+    rec = pool._do_get()
+  File "/usr/lib64/python3.6/site-packages/sqlalchemy/pool.py", line 1186, in _do_get
+    (self.size(), self.overflow(), self._timeout), code="3o7r")
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 15 overflow 0 reached, connection timed out, timeout 30 (Background on this error at: http://sqlalche.me/e/3o7r)
+
+```
+
 CSV2 wish list for 2019
 =======================
 
