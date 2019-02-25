@@ -2,6 +2,8 @@ Observations:
    * VMs on csv2-dev2 retire, but don't go away (on dair, cc-west is / was OK). They even continue to run jobs. So
       - is condor_off issued ? yes, but useless
    * above is because the missing Security Groups
+      - should there be a clearer error message ?
+      - should the VM be in "retiring state" in this case ?
 
 release 2.2 (branch imminent):
    * Security groups (??% ?)
