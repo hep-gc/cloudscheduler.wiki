@@ -5,16 +5,24 @@ Observations:
       - should there be a clearer error message ?
       - should the VM be in "retiring state" in this case ?
 
-release 2.2 (branch imminent):
-   * Security groups (??% ?)
+plans after 2.2:
+   * libcloud (target 2.3)
+   * ...
+
+release 2.2-LTS (branch imminent):
+   * Security groups (50% ?)
+     - DB 
+     - scheduler
+   * VMs in retiring state == 1 won't show up as "Retiring" (nice to have)
    * time series (100% done)
-   * cloud_alias (80% done)
+   * cloud_alias (90% done - testing needed)
      - job scheduling missing (job classads)
        Requirements: VMType =?= "bla"  (as implemented in csv1)
-       Requirements: TargetCloud =?= "cc-south, cc-north" and Alias =?= "cloudymccloudface"
+       Requirements: Alias =?= "cloudymccloudface"
        Requirements: currently: group_name =?= "gimmeagoodname"
-       csv2 will modify default.yaml.j2 (under condor_config.local) at submit time to contain either Alias or TargetCloud (if defined)
-       user needs to specify either Alias or TargetClouds requirements string, group_name still required
+       csv2 will modify default.yaml.j2 (under condor_config.local) at submit time to contain either Alias (if defined)
+       user needs to specify either Alias requirements string, group_name still required
+       STILL NEEDED: update default.yaml.j2 in database (after this meeting, Feb 25th)
    * stability (80% done)
    * better logging for retiring / terminating VMs (99.5% done)
 
@@ -24,8 +32,10 @@ next features (2.X):
        - status poller bottle neck (put time stamp in DB)
    * other common browsers (e.g. safari) support (would be nice target 2.3)
    * windows support (target 20.3)
+   * check feature requests
+   
 
-other items:
+other items (new hardware coming - postponed):
    * move csv2 onto condor.heprc.uvic.ca
    * move csv2-dev2 onto csv2
 
