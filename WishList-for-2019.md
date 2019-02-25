@@ -1,5 +1,5 @@
 Observations:
-   * VMs on csv2-dev2 retire, but don't go away. They even continue to run jobs. So
+   * VMs on csv2-dev2 retire, but don't go away (on dair, cc-west is / was OK). They even continue to run jobs. So
       - is condor_off issued ? yes, but useless
    * above is because the missing Security Groups
 
