@@ -4,6 +4,7 @@ Observations:
    * above is because the missing Security Groups
 
 release 2.2 (branch imminent):
+   * Security groups (??% ?)
    * time series (100% done)
    * cloud_alias (80% done)
      - job scheduling missing (job classads)
