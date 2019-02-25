@@ -1,3 +1,8 @@
+Observations:
+   * VMs on csv2-dev2 retire, but don't go away. They even continue to run jobs. So
+      - is condor_off issued ? yes, but useless
+   * above is because the missing Security Groups
+
 release 2.2 (branch imminent):
    * time series (100% done)
    * cloud_alias (80% done)
