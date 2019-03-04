@@ -1,3 +1,14 @@
+Release 2.2:
+first good news:
+   * csv2-dev2 can handle ~5000 jobs, this really stresses condor on that machine
+   * csv2-dev2 can also handle ~1000 VMs, load is considerably lower than ~5000 jobs
+
+fixes needed in 2.2 release:
+   * VMs won't retire if no jobs in queue
+   * all VMs retire, if limit is changed, even if under manual control
+   * some web display oddities (modifying yamls etc etc)
+   * condor_q and web sometimes show quite different numbers 
+
 Observations:
    * VMs on csv2-dev2 retire, but don't go away (on dair, cc-west is / was OK). They even continue to run jobs. So
       - is condor_off issued ? yes, but useless
