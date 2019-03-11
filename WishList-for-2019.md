@@ -1,3 +1,8 @@
+planing for release 2.3:
+   * include other cloud providers:
+      * libcloud: my questions to users-ml unanswered since several weeks, no traffic on that ML
+      * look for other solution ? No other python library. Alternative: jClouds (https://jclouds.apache.org) + Py4j (https://www.py4j.org/)
+
 Release 2.2:
 first good news:
    * csv2-dev2 can handle ~5000 jobs, this really stresses condor on that machine
