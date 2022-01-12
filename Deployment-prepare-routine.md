@@ -1,6 +1,6 @@
 Deployment prepare/testing routine: (an example of deployment prepare for version 2.10.0)
 
-1. Schema backup: On csv2-dev machine, run `utilities/schema_backup`, update the `schema/schema_backup/csv2-dev.heprc.uvic.ca/csv2_configuration` to let processmonitor pause initial to false, and then copy it to a new directory `cp -R csv2-dev.heprc.uvic.ca stable-[new_version].rc[version]` (for example `cp -R csv2-dev.heprc.uvic.ca stable-2.10.0.rc1`), commit and push the changes to remote.  
+1. Schema backup: On csv2-dev machine, run `utilities/schema_backup`, update the `schema/schema_backup/csv2-dev.heprc.uvic.ca/csv2_configuration` to let processmonitor pause initial to false, and then copy it to a new directory `cp -R csv2-dev.heprc.uvic.ca stable-[new_version].rc[version]` (for example `cp -R csv2-dev.heprc.uvic.ca stable-2.10.0.rc1`), commit and push the changes to remote  
 
    If want to try to generate a db upgrade input parameter file (normally don't need), run `utilities/db_upgrade [new_schema] -f [old_schema]`(for example `utilities/db_upgrade stable-2.10.0.rc1 -f stable-2.9.2.rc3`), but if no big database change, it will show db_upgrade determined that no parameter file was necessary
 
