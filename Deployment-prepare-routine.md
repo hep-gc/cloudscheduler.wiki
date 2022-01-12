@@ -6,19 +6,11 @@ Deployment prepare/testing routine: (an example of deployment prepare for versio
 
 2. Update ansible: On elephant06, should have two repositories, ansible-system and Inventory. Go to the ansible-system repo, should on the latest branch (for example branch csv2-stable-2.10) and check the `heprc/staticvms/vars/csv2-dev-vars.yaml` file, check if cs_git_branch is stable-2.10(or whatever the latest code in), and update schema_model to stable-2.10.0.rc1(the one just generated in the last step)
 
-3. Run a test run of ansible on csv2-dev: On elephant06, go to the Inventory repo, could use the master branch(or the latest), run `sudo .bin/ansible_util csv2-dev`
-   To list tasks of csv2-dev
-   ```
-   $ sudo .bin/ansible_util csv2-dev -s
-   ```
-   To run a specific task
-   ```
-   $ sudo .bin/ansible_util csv2-dev -t [task_id]
-   ```
-   To run all tasks after a specific one
-   ```
-   $ sudo .bin/ansible_util csv2-dev -t [task_id]..
-   ```
+3. Run a test run of ansible on csv2-dev: On elephant06, go to the Inventory repo, could use the master branch(or the latest), run `sudo .bin/ansible_util csv2-dev`  
+   Some useful commands:  
+       To list tasks of csv2-dev: `.bin/ansible_util csv2-dev -s`  
+       To run a specific task: `.bin/ansible_util csv2-dev -t [task_id]`  
+       To run all tasks after a specific one: `.bin/ansible_util csv2-dev -t [task_id]..`  
 
 4. If all is good and no errors on dev, test on dev2: On csv2-dev2 machine, make sure dev2 is running the last release version, the same version as in production. If want to convert to a specific version for example v2.9.2, checkout the code to tag 2.9.2, and then stop all services, run `utilities/db_upgrade stable-2.9.2.rc3 -r live`, which will convert the database to use the schema in v2.9.2
 
