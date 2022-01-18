@@ -19,8 +19,9 @@
   
   For example want to run the test_web_status_plot_open_main test for chrome regular user in test_web_status file, could run `python3 -m unittest web_tests.test_web_status.TestWebStatusRegularUserChrome.test_web_status_plot_open_main`  
 
-- To run multiple single test individually, inside the web_tests folder could try `python3 -m unittest <file1>.<Class1>.<test1> <file2>.<Class2>.<test2>`  
+- To run multiple single test individually, inside the web_tests folder could try `python3 -m unittest <file1>.<Class1>.<test1> <file2>.<Class2>.<test2>`   
 
+**Note: ** The web test credential files are stored at `~/.csv2/unit-test/settings.yaml` and `cloudscheduler/unit_tests/credentials.yaml`. If change the credential username or other information, make sure to add the public key to the csv2-dev machine under the new username. The keypair is stored at /home/centos/.ssh/id_rsa and /home/centos/.ssh/id_rsa.pub, and we want to add the public key to the csv2 machine we are testing, and use this keypair to make connection  
   
   
 **Web test setup:**   
