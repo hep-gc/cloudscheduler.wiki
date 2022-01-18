@@ -1,5 +1,5 @@
 **Run unit test:**  
-  (in csv2-dev machine, in unit_tests folder)  
+  (run unit test in csv2-dev machine, in unit_tests folder)  
 - If want to run a single test file: `./run_tests [test file name without the beginning "test"]`  
 
   For example want to run tests in the "test_cloud_add.py" file, run `./run_tests cloud_add`  
@@ -10,7 +10,7 @@
 
 
 **Run web test:**  
-  (in csv2-web-test(206.12.154.181) machine, could connect to it using shared-key, in unit_tests folder; full instruction is at https://github.com/hep-gc/cloudscheduler/tree/dev/unit_tests/web_tests)  
+  (run unit test in csv2-web-test(206.12.154.181) machine, could connect to it using shared-key, in unit_tests folder; full instruction is at https://github.com/hep-gc/cloudscheduler/tree/dev/unit_tests/web_tests)  
 - To run a test file: `python3 -m web_tests.[test_file_name] -[user_type] -[browser_type]`  
 
   For example want to run all tests in the "test_web_group.py" file, could run `python3 -m web_tests.test_web_group -su -f`, the tests are separated by regular user(-ru) and super user(-su) and by different browsers(-o, -f, -gc, -cb)  
