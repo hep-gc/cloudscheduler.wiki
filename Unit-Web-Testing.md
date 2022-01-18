@@ -10,8 +10,8 @@
 
 
 **Run web test:**  
-  (run unit test in csv2-web-test(206.12.154.181) machine, could connect to it using shared-key, in unit_tests folder; full instruction is at https://github.com/hep-gc/cloudscheduler/tree/dev/unit_tests/web_tests)  
-  (credential files are stored at `~/.csv2/unit-test/settings.yaml` and `cloudscheduler/unit_tests/credentials.yaml`. If change the credential username or other information, make sure to add the public key to the csv2-dev machine under the new username. The keypair is stored at `/home/centos/.ssh/id_rsa` and `/home/centos/.ssh/id_rsa.pub`, and we want to add the public key to the csv2 machine we are testing, and use this keypair to make connection  )
+  (run unit test in csv2-web-test(206.12.154.181) machine, could connect to it using shared-key, in unit_tests folder; full instruction is at  [here](https://github.com/hep-gc/cloudscheduler/tree/dev/unit_tests/web_tests))  
+  (credential files are stored at `~/.csv2/unit-test/settings.yaml` and `cloudscheduler/unit_tests/credentials.yaml`; if change the credential username or other information, make sure to add the public key to the csv2-dev machine under the new username; the keypair is stored at `/home/centos/.ssh/id_rsa` and `/home/centos/.ssh/id_rsa.pub`, and we want to add the public key to the csv2 machine we are testing, and use this keypair to make connection  )
 - To run a test file: `python3 -m web_tests.[test_file_name] -[user_type] -[browser_type]`  
 
   For example run all tests in the "test_web_group.py" file, could run `python3 -m web_tests.test_web_group -su -f`, the tests are separated by regular user(-ru) and super user(-su) and by different browsers(-o, -f, -gc, -cb)  
