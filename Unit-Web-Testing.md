@@ -21,8 +21,9 @@
 
 - To run multiple single test individually, inside the web_tests folder could try `python3 -m unittest <file1>.<Class1>.<test1> <file2>.<Class2>.<test2>`  
 
-
-**Web test setup:** 
+  
+  
+**Web test setup:**   
   (full instruction is at https://github.com/hep-gc/cloudscheduler/tree/dev/unit_tests/web_tests)  
 1. Create a new vm, git clone repo `git clone https://github.com/hep-gc/cloudscheduler.git`
 1. Enable X11 forwarding:
@@ -39,7 +40,7 @@
    ```
    In the vm, install the required package `sudo yum install xorg-x11-server-Xvfb`
 1. Copy a private/public keypair or [create](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) one and add the public key to csv2-dev or which machine you'd like to connect, don't set a password for this key
-1. In a centos7 vm, run the full setup script at `unit_tests/web_tests/setup_scripts/web_test_setup_full_centos.sh`, if will ask you to agree install browsers, and ask you to enter server information. The server information your provide is where you want the web test to run. The following is an example of answers for setting up web test for csv2-dev server:
+1. In a centos7 vm, run the full setup script at `unit_tests/web_tests/setup_scripts/web_test_setup_full_centos.sh`, it will ask you to agree install browsers, and ask you to enter server information. The server information your provide is where you want the web test to run. The following is an example of answers for setting up web test for csv2-dev server:
    ```
    Please enter the CSV2 server’s URL (eg. https://example.ca) that you wish to address: https://csv2-dev.heprc.uvic.ca
    Please enter your CSV2 username on server “https://csv2-dev.heprc.uvic.ca”: [your_username_on_csv2-dev]
@@ -53,7 +54,7 @@
    # these info will be stored in ~/.csv2/unit-test/settings.yaml file
    ```
 1. We are now ready to run tests! Run the whole tests for different users different browsers take many hours, so it's suggestted to run each single test file like `python3 -m web_tests.test_web_group -su -f`, run it under the unit_tests folder. We could also run the test inside the web_tests folder like `python3 -m test_web_alias -su -f`
-1. If this is the first time you run a test command, it might need to do the unittest setup, an example as following:
+1. If this is the first time you run a test command, you might need to do the unittest setup, an example as following:
    ```
    [centos@csv2-web-test unit_tests]$ python3 -m web_tests.test_web_group -su -f
 
@@ -71,3 +72,33 @@
    Maximum time in seconds that web interface pages may take to load (float): 600
    # these info will be stored in cloudscheduler/unit_tests/credentials.yaml
    ```
+
+  
+**Trouble shooting for setting up and running web test:**  
+1. As the browser versions keep updating, install chrome requires [specific version](https://unix.stackexchange.com/questions/371981/how-to-download-and-install-chrome-browser-with-specific-version-in-terminal) to match the chromedriver version, `sudo wget https://dl.google.com/linux/chrome/rpm/stable/x86_64/google-chrome-stable-90.0.4430.212-1.x86_64.rpm`
+1. If see the following error message, remove the csv2 server from `/root/.ssh/known_hosts` or `~/.ssh/known_hosts`
+   ```
+   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+   @    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+   IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+   Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+   It is also possible that a host key has just been changed.
+   The fingerprint for the ECDSA key sent by the remote host is
+   SHA256:DF2S6HORIDR4O4vcRJhOtGJmUgJLosgWA/kcBwjd8KY.
+   Please contact your system administrator.
+   Add correct host key in /root/.ssh/known_hosts to get rid of this message.
+   Offending ECDSA key in /root/.ssh/known_hosts:1
+   ECDSA host key for [csv2-dev.heprc.uvic.ca]:3121 has changed and you have requested strict checking.
+   Host key verification failed.
+   lost connection
+   ```
+1. if see the following error when run the full setup script, remove unit-test server `cloudscheduler defaults delete -s unit-test` or go into .csv2 directory and remove the unit-test folder:
+   ```
+   Error: “cloudscheduler defaults set” - the following mandatory parameters must be specified on the command line:
+   -s | --server
+   For more information, use -H."
+   ```
+1. Note that the web test is looking for the cloudscheduler module, so the repo name in the web test machine needs to be called cloudscheduler
+1. If connect from home using a mac labtop, need to install XQuartz and enable the X11 forwarding, connect to the uvic desktop with -X
+1. If the test runs into any error, sometimes it couldn't stop by itself, need to kill the process. Exit the process using `ctrl+z` and then run `ps -ef|grep python` to get the process id and run `pkill -9 <PID>` to kill it
