@@ -13,7 +13,7 @@ Deployment prepare note for v2.10.1 could be used as an example for further note
 
 **Run web tests for v2.10.1**: `python3 -m web_tests.test_web_group -su -f` (-cb, -o -gc)  
   test_web_alias -- pass  
-  test_web_cloud -- pass (update vm keyname failed because the key is not added in the setup step, need to review the setup steps)  
+  test_web_cloud -- pass (update vm keyname failed because the key is not added in the setup step for some of the browser, could update the setupclass for other browsers to be the same as in class TestWebCloudSuperUserChrome in test_web_cloud.py)  
   test_web_config -- pass  
   test_web_default -- pass  
   test_web_group --  pass  
