@@ -1,4 +1,5 @@
-Deployment prepare/testing routine: (an example of deployment prepare for version 2.10.0)
+# Deployment prepare/testing routine
+(an example of deployment prepare for version 2.10.0)
 
 1. Schema backup: On csv2-dev machine, run `utilities/schema_backup`, update the `schema/schema_backup/csv2-dev.heprc.uvic.ca/csv2_configuration` to let processmonitor pause initial to false, and then copy it to a new directory `cp -R csv2-dev.heprc.uvic.ca stable-[new_version].rc[version]` (for example `cp -R csv2-dev.heprc.uvic.ca stable-2.10.0.rc1`), commit and push the changes to remote  
 
@@ -19,3 +20,17 @@ Deployment prepare/testing routine: (an example of deployment prepare for versio
 6. Run a test run of ansible on csv2-dev2: On elephant06, go to the Inventory repo, run `sudo .bin/ansible_util csv2-dev2`
 
 7. If all is good and no errors on dev2, update the ansible for csv2 production variables and do the production upgrade
+
+
+# Upgrade Steps
+
+Assumptions: new release is tagged and tested and ready to deploy, db schema is set and a db_upgrade file is provided if required.
+
+1. Check the Inventory vars and secrets files to ensure they are properly configured and pointing at the proper release tag.
+2. Shut down all csv2 services on the server and disable all the remote condor pollers (to make sure there are no errors in step 3)
+3. Restart mariadb (to sever any hung connections) and create a Schema backup via /opt/cloudscheduler/utilities/schema_backup    If you want to save the local structure changes git commit the server backup. Check the local data backup to ensure the clouds, groups, and users were backed up at /var/local/cloudscheduler/schema_backups. If you are rebuilding the VM make sure you copy these backups off the server as they don't exist anywhere else.
+4. Run the ansible playbook
+5. If doing a live upgrade with VMs running turn off csv2-main once the update is finished so you don't accidentally delete good VMs.
+6. Install the newest version of condor poller on all the condor hosts following the instructions at https://csv2.heprc.uvic.ca/repo/
+7. Once the condor pollers and openstack poller are running successfully again they will begin to rebuild the tables with VM and machine information. You may need to submit a group update to ensure csv2 properly opens the firewall for the remote pollers.
+8. After a manual inspection of the rebuilt data making sure all the VMs are accounted for it should be safe to start csv2-main again and continue status-quo production.
