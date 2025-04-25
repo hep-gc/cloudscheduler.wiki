@@ -81,6 +81,7 @@ All suites pass individually and together only around 2-5 failed tests total
 ### Current Issues
 - Web test vms are unregistered likely condor related look at altas
 - Clean up exceptions occur likely related to unregistered vms
+  - I have noticed when removing vms, it will create new ones after the first batch is deleted. It says it removes the jobs from the queue but it might not. Could also be related to the openstack poller not updating. can be solved by updateing the core limit on the cloud to 0 before deletion.
 ```
 cls = <class 'unit_tests.web_tests.test_web_status.TestWebStatusSuperUserChrome'>
 
