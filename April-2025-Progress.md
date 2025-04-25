@@ -81,6 +81,47 @@ All suites pass individually and together only around 2-5 failed tests total
 ### Current Issues
 - Web test vms are unregistered likely condor related look at altas
 - Clean up exceptions occur likely related to unregistered vms
+```
+cls = <class 'unit_tests.web_tests.test_web_status.TestWebStatusSuperUserChrome'>
+
+    @classmethod
+    def tearDownClass(cls):
+>       wtsc.cleanup(cls)
+
+web_tests/test_web_status.py:681: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+web_tests/web_test_setup_cleanup.py:265: in cleanup
+    cleanup_objects(browser)
+web_tests/web_test_setup_cleanup.py:405: in cleanup_objects
+    delete_by_type(gvar, ['cloud', '-wic', '-cn', 'cloud_name', ['-g', gvar['base_group']]], 6)
+web_tests/web_test_setup_cleanup.py:472: in delete_by_type
+    retry_command(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+subproc = <function delete_by_type.<locals>.<lambda> at 0x7fb459453790>
+error = 'cloud delete failed - check the server configuration and try again'
+cycles = 20
+
+    def retry_command(subproc, error, cycles=1):
+        for attempt in range(cycles):
+            res = subproc()
+    
+            if res.stdout: print(res.stdout.decode(), end='')
+            if res.stderr: print(res.stderr.decode(), end='')
+    
+            if res.returncode == 0:
+                if attempt > 4:
+                    print("NOTICE: Succeeded on attempt", attempt)
+                break
+    
+            sleep(10)
+    
+        else:
+>           raise CleanUpException(error)
+E           unit_tests.web_tests.web_test_setup_cleanup.CleanUpException: cloud delete failed - check the server configuration and try again
+
+web_tests/web_test_setup_cleanup.py:498: CleanUpException
+```
 ### Changes made
 - When vms are created for web tests Alma9-grid image and key for ci-server account used
 - Updated nova commands to openstack server as nova cli is no longer directly supported
